@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI错题本 · 中小学英语错因诊断与补救学习系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=999">
+</head>
+<body>
+
+<!-- ============ 登录 / 注册 ============ -->
+<div id="authView" class="auth-wrap">
+  <div class="auth-bg">
+    <span class="bubble b1"></span><span class="bubble b2"></span>
+    <span class="bubble b3"></span><span class="bubble b4"></span>
+    <span class="bubble b5"></span>
+  </div>
+  <div class="auth-card fade-in">
+    <div class="auth-brand">
+      <div class="logo-icon">📚</div>
+      <h1>AI 错题本</h1>
+      <p>中小学英语错因诊断与补救学习系统</p>
+    </div>
+
+    <div class="role-tabs">
+      <button class="role-tab active" data-role="student">👤 学生</button>
+      <button class="role-tab" data-role="teacher">👨‍🏫 教师</button>
+      <button class="role-tab" data-role="admin">🛠️ 管理员</button>
+    </div>
+
+    <!-- 登录 -->
+    <div id="loginForm" class="auth-form">
+      <div class="field">
+        <label>账号</label>
+        <input type="text" id="loginUser" placeholder="请输入账号">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input type="password" id="loginPwd" placeholder="请输入密码">
+      </div>
+      <button class="btn-primary" id="loginBtn">登 录</button>
+      <div class="auth-switch">还没有账号？<a id="toRegister">立即注册</a></div>
+      <div class="demo-accounts">
+        <span>测试账号（点击快速登录）：</span>
+        <div class="demo-chips">
+          <span class="demo-chip" data-user="stu001" data-pwd="123456" data-role="student">学生·小明</span>
+          <span class="demo-chip" data-user="stu002" data-pwd="123456" data-role="student">学生·小红</span>
+          <span class="demo-chip" data-user="teacher" data-pwd="123456" data-role="teacher">教师·王老师</span>
+          <span class="demo-chip" data-user="admin" data-pwd="123456" data-role="admin">管理员</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 注册 -->
+    <div id="registerForm" class="auth-form" style="display:none">
+      <div class="field">
+        <label>真实姓名</label>
+        <input type="text" id="regName" placeholder="请输入姓名">
+      </div>
+      <div class="field">
+        <label>设置账号</label>
+        <input type="text" id="regUser" placeholder="用于登录，如 stu005">
+      </div>
+      <div class="field">
+        <label>设置密码</label>
+        <input type="password" id="regPwd" placeholder="不少于 6 位">
+      </div>
+      <div id="studentFields">
+        <div class="field">
+          <label>学段</label>
+          <select id="regGrade">
+            <option value="初一">初一</option><option value="初二">初二</option><option value="初三">初三</option>
+            <option value="高一">高一</option><option value="高二">高二</option><option value="高三">高三</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>班级</label>
+          <input type="text" id="regClass" placeholder="如：3班">
+        </div>
+        <div class="field">
+          <label>班级邀请码（老师会发给你）<span style="color:#888;font-weight:400">（可填，便于自动归属班级）</span></label>
+          <input type="text" id="regClassCode" placeholder="如：MS123AB（字母+数字6-8位）">
+        </div>
+      </div>
+      <div id="teacherFields" style="display:none">
+        <div class="field">
+          <label>任教年级</label>
+          <select id="regTeacherGrade">
+            <option value="初一">初一</option><option value="初二">初二</option><option value="初三">初三</option>
+            <option value="高一">高一</option><option value="高二">高二</option><option value="高三">高三</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>任教班级</label>
+          <input type="text" id="regTeacherClass" placeholder="如：3班">
+        </div>
+        <div class="field" style="display:flex;gap:8px;align-items:flex-end">
+          <div style="flex:1">
+            <label>班级邀请码</label>
+            <input type="text" id="regTeacherClassCode" placeholder="系统会自动生成，也可自定义">
+          </div>
+          <button type="button" class="btn-sm btn-blue" id="genClassCodeBtn" style="padding:9px 14px;white-space:nowrap">🎲 自动生成</button>
+        </div>
+        <div style="background:var(--blue-soft);padding:10px 12px;border-radius:8px;font-size:12px;color:var(--blue)">💡 班级邀请码会发给你的学生用于注册时自动加入你的班级</div>
+      </div>
+      <div id="adminFields" style="display:none">
+        <div style="background:var(--orange-soft);padding:10px 12px;border-radius:8px;font-size:12px;color:var(--orange)">🛠️ 管理员账号请联系平台超级管理员开通，或使用测试账号 admin / 123456</div>
+      </div>
+      <button class="btn-primary" id="registerBtn">注 册</button>
+      <div class="auth-switch">已有账号？<a id="toLogin">返回登录</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 主应用 ============ -->
+<div id="appView" class="app-wrap" style="display:none">
+  <!-- 顶部 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-mini">📚</div>
+      <span class="app-title">AI 错题本</span>
+      <span class="app-sub" id="roleBadge">学生端</span>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-stat" id="topPoints" style="display:none">
+        <span class="ts-icon">🏆</span><span id="topPointsVal">0</span> 积分
+      </div>
+      <div class="topbar-stat" id="topStreak" style="display:none">
+        <span class="ts-icon">🔥</span>连续 <span id="topStreakVal">0</span> 天
+      </div>
+      <div class="topbar-user">
+        <span class="user-avatar" id="userAvatar">学</span>
+        <div class="user-meta">
+          <span class="user-name" id="userName">小明</span>
+          <span class="user-role" id="userRole">初一 · 3班</span>
+        </div>
+      </div>
+      <button class="btn-ghost" id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar"></aside>
+    <!-- 内容区 -->
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- 云端同步配置面板 -->
+<details id="cloudConfig" style="position:fixed;bottom:0;right:0;background:#fff;border-radius:10px 0 0 0;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding:6px 14px;font-size:13px;z-index:9998;max-width:380px">
+  <summary style="cursor:pointer;font-weight:700;color:#555;padding:4px 0">☁️ 云端同步配置（Gitee）</summary>
+  <div style="padding:6px 0 10px">
+    <div id="cloudStatus" style="margin-bottom:8px;font-size:12px;color:#999;padding:4px 8px;background:#f5f5f5;border-radius:6px">⚪ 未配置（仅本地浏览器存储）</div>
+    <input type="text" id="giteeOwner" placeholder="Gitee 用户名（如 myname）" style="width:100%;box-sizing:border-box;margin-bottom:6px;padding:7px 8px;border:1px solid #ddd;border-radius:6px;font-size:12px">
+    <input type="text" id="giteeRepo" placeholder="仓库名（如 english-errorbook）" style="width:100%;box-sizing:border-box;margin-bottom:6px;padding:7px 8px;border:1px solid #ddd;border-radius:6px;font-size:12px">
+    <input type="password" id="giteeToken" placeholder="Gitee 私人令牌" style="width:100%;box-sizing:border-box;margin-bottom:6px;padding:7px 8px;border:1px solid #ddd;border-radius:6px;font-size:12px">
+    <input type="text" id="giteePath" placeholder="数据文件路径（默认 data.json）" style="width:100%;box-sizing:border-box;margin-bottom:6px;padding:7px 8px;border:1px solid #ddd;border-radius:6px;font-size:12px">
+    <button onclick="saveCloudConfig()" style="padding:7px 18px;background:#c71d23;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600">保存并连接</button>
+    <div style="margin-top:8px;font-size:11px;color:#888;line-height:1.5;padding:6px 8px;background:#fff0f0;border-radius:6px">
+      <b>使用方法：</b><br>
+      1. 打开 <a href="https://gitee.com" target="_blank" style="color:#c71d23">gitee.com</a> 注册账号（国内可直接访问）<br>
+      2. 新建一个<b>公开仓库</b>（如 english-errorbook）<br>
+      3. 点右上角头像 → 设置 → 私人令牌 → 生成新令牌（勾选 projects 权限）<br>
+      4. 把用户名、仓库名、令牌填到上方，点保存<br>
+      <b>配置后：</b>教师推送任务→写入云端→学生自动接收
+    </div>
+  </div>
+</details>
+
+<script src="db-api.js?v=4"></script>
+<script src="app.js?v=1010"></script>
+</body>
+</html>
